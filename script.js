@@ -55,7 +55,8 @@ if (washStage) {
   let washX = 52;
   let washY = 54;
   let dragging = false;
-  let lastSpray = 0;\n  let lastWake = 0;
+  let lastSpray = 0;
+  let lastWake = 0;
 
   const moveWash = (x, y, makeSpray = false) => {
     const bounds = washStage.getBoundingClientRect();
@@ -245,7 +246,8 @@ checkButton?.addEventListener("click", () => {
   }
   const yes = answered.filter((row) => row.dataset.answer === "yes").length;
   const missing = checkRows.filter((row) => row.dataset.answer === "no").map((row) => row.querySelector(".check-row-label").textContent.toLowerCase());
-  checkScore.innerHTML = yes + "<small>/ 4</small>";\n  checkScore.style.setProperty("--score-progress", (yes / 4 * 360) + "deg");
+  checkScore.innerHTML = yes + "<small>/ 4</small>";
+  checkScore.style.setProperty("--score-progress", (yes / 4 * 360) + "deg");
   checkScore.classList.remove("bump");
   void checkScore.offsetWidth;
   checkScore.classList.add("bump");
