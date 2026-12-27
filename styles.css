@@ -545,3 +545,21 @@ body.page-ready .page-hero-art .art-orbit{animation:orbitFloat 5s ease-in-out in
 @media(prefers-reduced-motion:reduce){body.page-ready .page-hero-copy,body.page-ready .sample-hero-copy,body.page-ready .page-hero-art .art-tile,body.page-ready .sample-image-stage{animation:none}}
 
 @media(min-width:721px){.page-hero h1{font-size:clamp(64px,6vw,92px)}}
+
+
+/* A deliberate exit beat lets the outgoing page lead the route transition. */
+body.is-transitioning>:not(.route-transition){animation:routeDepart .58s cubic-bezier(.7,0,.84,0) both;transform-origin:50% 48%}
+body.is-transitioning .route-transition{pointer-events:auto}
+@keyframes routeDepart{0%{opacity:1;transform:scale(1) rotateX(0);filter:blur(0)}38%{opacity:.88;transform:scale(.97) rotateX(-1.5deg);filter:blur(0)}100%{opacity:0;transform:scale(.9) translateY(-2vh) rotateX(-3deg);filter:blur(8px)}}
+.page-hero-art{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .24s ease-out}
+.sample-image-stage{transform:perspective(1100px) rotate(var(--tilt,2deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .24s ease-out}
+.sample-image-stage:hover{transform:perspective(1100px) rotate(0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.015)}
+.page-hero-art:before,.sample-image-stage:before{content:"";position:absolute;z-index:3;inset:0;pointer-events:none;opacity:0;background:radial-gradient(280px circle at var(--px,50%) var(--py,50%),#ffffff36,transparent 65%);mix-blend-mode:screen;transition:opacity .25s}
+.page-hero-art:hover:before,.sample-image-stage:hover:before{opacity:1}
+.will-reveal{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--reveal-delay,0ms),transform .7s cubic-bezier(.2,.8,.2,1) var(--reveal-delay,0ms)}
+.will-reveal.is-revealed{opacity:1;transform:none}
+.sample-banner{display:flex;justify-content:center;align-items:center;gap:clamp(14px,4vw,52px);flex-wrap:wrap}
+.sample-exit{color:#fff;text-decoration:none;border-bottom:1px solid #ffffff80;padding:2px 0;transition:transform .25s,border-color .25s}
+.sample-exit:hover{transform:translateX(-4px);border-color:white}
+@media(max-width:720px){.sample-banner{justify-content:space-between;font-size:9px;gap:8px}.sample-exit{font-size:9px}}
+@media(prefers-reduced-motion:reduce){body.is-transitioning>:not(.route-transition){animation:none}.will-reveal{opacity:1;transform:none;transition:none}.page-hero-art,.sample-image-stage{transform:none!important;transition:none}}
