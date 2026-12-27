@@ -222,3 +222,72 @@ if ("IntersectionObserver" in window && !prefersReducedMotion) {
     revealObserver.observe(item);
   });
 }
+
+/* A short, honest site check turns the advice into something useful. */
+const checkRows = [...document.querySelectorAll("[data-check-row]")];
+const checkButton = document.querySelector("[data-check-submit]");
+const checkScore = document.querySelector("[data-result-score]");
+const checkCopy = document.querySelector("[data-result-copy]");
+checkRows.forEach((row) => {
+  row.querySelectorAll("[data-answer]").forEach((answer) => answer.addEventListener("click", () => {
+    row.dataset.answer = answer.dataset.answer;
+    row.querySelectorAll("[data-answer]").forEach((sibling) => sibling.setAttribute("aria-pressed", String(sibling === answer)));
+  }));
+});
+checkButton?.addEventListener("click", () => {
+  const answered = checkRows.filter((row) => row.dataset.answer);
+  if (!answered.length) {
+    checkButton.classList.remove("is-nudge");
+    void checkButton.offsetWidth;
+    checkButton.classList.add("is-nudge");
+    checkCopy.textContent = "Pick YES or NOT YET on at least one line first. No pressure—this is for your own use.";
+    return;
+  }
+  const yes = answered.filter((row) => row.dataset.answer === "yes").length;
+  const missing = checkRows.filter((row) => row.dataset.answer === "no").map((row) => row.querySelector(".check-row-label").textContent.toLowerCase());
+  checkScore.innerHTML = yes + "<small>/ 4</small>";
+  checkScore.classList.remove("bump");
+  void checkScore.offsetWidth;
+  checkScore.classList.add("bump");
+  if (answered.length < 4) {
+    checkCopy.textContent = "Answer the remaining " + (4 - answered.length) + " " + ((4 - answered.length) === 1 ? "question" : "questions") + " for a complete read. So far: " + yes + " of " + answered.length + " basics are covered.";
+  } else if (yes === 4) {
+    checkCopy.textContent = "Solid foundation. Now check it on a phone: can a stranger still find all four answers without hunting?";
+  } else {
+    checkCopy.textContent = "Start here: make " + missing[0] + " easier to spot. Fix the biggest gap first, then run the check again.";
+  }
+});
+/* Subtle pointer tilt on proof cards; touch gets a quick splash instead of a forced hover. */
+if (!prefersReducedMotion) {
+  document.querySelectorAll(".thinking-card").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      const r = card.getBoundingClientRect();
+      const x = (event.clientX - r.left) / r.width - .5;
+      const y = (event.clientY - r.top) / r.height - .5;
+      card.style.setProperty("--card-x", ((x + .5) * 100) + "%");
+      card.style.setProperty("--card-y", ((y + .5) * 100) + "%");
+      card.style.setProperty("--tilt-x", (-x * 3.2) + "deg");
+      card.style.setProperty("--tilt-y", (y * 3.2) + "deg");
+      card.classList.add("is-tracking");
+    });
+    card.addEventListener("pointerleave", () => {
+      card.classList.remove("is-tracking");
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+    });
+    card.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "touch") return;
+      const splash = document.createElement("i");
+      const r = card.getBoundingClientRect();
+      splash.className = "wash-wake";
+      splash.style.left = (event.clientX - r.left) + "px";
+      splash.style.top = (event.clientY - r.top) + "px";
+      splash.style.setProperty("--wake-x", (event.clientX - r.left) + "px");
+      splash.style.setProperty("--wake-y", (event.clientY - r.top) + "px");
+      splash.style.setProperty("--wake-size", "26px");
+      card.append(splash);
+      window.setTimeout(() => splash.remove(), 580);
+    });
+  });
+}
