@@ -331,4 +331,5 @@ document.querySelector("[data-contact-form]")?.addEventListener("submit",(event)
 const requestedService=new URLSearchParams(location.search).get("need");
 const needSelect=document.querySelector('[name="need"]');
 if(requestedService&&needSelect&&[...needSelect.options].some((option)=>option.value===requestedService))needSelect.value=requestedService;
-\nrequestAnimationFrame(()=>document.body.classList.add("page-ready"));\n
+
+requestAnimationFrame(()=>document.body.classList.add("page-ready"));
