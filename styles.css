@@ -341,7 +341,7 @@ button{font:inherit}
 
 /* Desktop rhythm: keep the hero oversized without making it collide with its image. */
 @media(min-width:721px){
- .hero h1{font-size:clamp(72px,6.9vw,112px)}
+ .hero h1{font-size:clamp(72px,6vw,104px)}
  .thinking-heading{grid-template-columns:.6fr 1.35fr .7fr;gap:3vw}
  .thinking-heading h2{font-size:clamp(54px,5.1vw,68px)}
 }
