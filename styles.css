@@ -338,3 +338,13 @@ button{font:inherit}
 @keyframes checkArrive{0%{opacity:0;transform:translateY(44px) rotateX(5deg) scale(.985)}100%{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
 @media(max-width:560px){.check-row-label{font-size:14px}.check-answers button{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.site-check.is-visible{animation:none}}
+
+/* Desktop rhythm: keep the hero oversized without making it collide with its image. */
+@media(min-width:721px){
+ .hero h1{font-size:clamp(72px,6.9vw,112px)}
+ .thinking-heading{grid-template-columns:.6fr 1.35fr .7fr;gap:3vw}
+ .thinking-heading h2{font-size:clamp(54px,5.1vw,68px)}
+}
+.thinking-card h3{font-size:21px}
+.thinking-card p{font-size:16px;line-height:1.55}
+@media(max-width:720px){.thinking-card p{font-size:15px}.thinking-card h3{font-size:19px}}
