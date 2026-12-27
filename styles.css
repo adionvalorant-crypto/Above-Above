@@ -533,3 +533,13 @@ body.is-transitioning .route-index{animation:routeIndex .4s ease .33s both}
  .sample-quote-layout{grid-template-columns:1fr;gap:20px}.sample-footer{padding:22px;align-items:flex-start;flex-direction:column}.footer-nav{gap:20px}
 }
 @media(prefers-reduced-motion:reduce){.route-transition{display:none}.page-ribbon-track,.art-orbit{animation:none}.art-tile,.feature-card,.sample-image-stage{transition:none}}
+
+body.page-ready .page-hero-copy,body.page-ready .sample-hero-copy{animation:pageCopyIn .72s cubic-bezier(.2,.85,.25,1) both}
+body.page-ready .page-hero-art .art-tile,body.page-ready .sample-image-stage{animation:pageArtIn .85s cubic-bezier(.2,.85,.25,1) .12s both}
+body.page-ready .page-hero-art .art-orbit{animation:orbitFloat 5s ease-in-out infinite,.65s ease .35s both;animation-name:orbitFloat,pageBadgeIn}
+@keyframes pageCopyIn{from{opacity:0;transform:translate3d(0,34px,0) rotateX(-5deg)}to{opacity:1;transform:none}}
+@keyframes pageArtIn{from{opacity:0;transform:translate3d(34px,0,0) rotate(8deg) scale(.94)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
+@keyframes pageBadgeIn{from{opacity:0;transform:scale(.45) rotate(-55deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.footer-nav{align-items:center;flex-wrap:wrap}
+@media(max-width:720px){.footer-nav{gap:16px}.footer-nav a{font-size:13px}}
+@media(prefers-reduced-motion:reduce){body.page-ready .page-hero-copy,body.page-ready .sample-hero-copy,body.page-ready .page-hero-art .art-tile,body.page-ready .sample-image-stage{animation:none}}
