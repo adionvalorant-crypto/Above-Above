@@ -295,10 +295,10 @@ if (!prefersReducedMotion) {
 }
 
 /* Shared route motion keeps real URLs and gives every page change a full-screen transition. */
-document.querySelectorAll('a[href$=".html"]').forEach((link)=>{
+document.querySelectorAll("a[href]").forEach((link)=>{
   link.addEventListener("click",(event)=>{
     const url=new URL(link.href,location.href);
-    if(url.origin!==location.origin||url.pathname===location.pathname||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==="_blank"||prefersReducedMotion)return;
+    if(url.origin!==location.origin||!url.pathname.endsWith(".html")||url.pathname===location.pathname||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==="_blank"||prefersReducedMotion)return;
     event.preventDefault();
     const layer=document.querySelector(".route-transition");
     layer?.style.setProperty("--route-x",(event.clientX||innerWidth/2)+"px");
@@ -324,10 +324,11 @@ document.querySelectorAll("[data-service-tab]").forEach((tab)=>{
 document.querySelector("[data-contact-form]")?.addEventListener("submit",(event)=>{
   event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;
   const d=new FormData(form);
-  const lines=["Hi Above/Above,","","Name: "+d.get("name"),"Business: "+d.get("business"),"Website: "+(d.get("website")||"No current site"),"Service area: "+d.get("area"),"What I want help with: "+d.get("need"),"",d.get("message")||""];
+  const lines=["Hi Above/Above,","","Name: "+d.get("name"),"Business: "+d.get("business"),"Email: "+d.get("email"),"Website: "+(d.get("website")||"No current site"),"Service area: "+d.get("area"),"What I want help with: "+d.get("need"),"",d.get("message")||""];
   const subject=encodeURIComponent("Website enquiry from "+d.get("name"));const body=encodeURIComponent(lines.join("\n"));
   location.href="mailto:adionvalorant@gmail.com?subject="+subject+"&body="+body;
 });
 const requestedService=new URLSearchParams(location.search).get("need");
 const needSelect=document.querySelector('[name="need"]');
 if(requestedService&&needSelect&&[...needSelect.options].some((option)=>option.value===requestedService))needSelect.value=requestedService;
+\nrequestAnimationFrame(()=>document.body.classList.add("page-ready"));\n
