@@ -5,19 +5,19 @@ const serviceContent = {
     heading: "We get the<br>grime off<br>your driveway.",
     description: "Driveways, paths and patio concrete. Tell us what needs a clean and where the job is; we’ll take it from there.",
     proof: "Driveways · paths · patios",
-    cta: "Ask about your driveway", visual: "GRIME OUT.\\nGOOD DAY IN.", preview: "driveway"
+    cta: "Ask about your driveway", visual: "GRIME OUT.|GOOD DAY IN.", preview: "driveway"
   },
   house: {
     heading: "A fresh start<br>for your siding.",
     description: "A considered wash for siding, trim and the spots that collect grime. Start with the surface and we’ll guide the rest.",
     proof: "Low-pressure house washing",
-    cta: "Ask about a house wash", visual: "SOFT WASH.\\nFRESH START.", preview: "house"
+    cta: "Ask about a house wash", visual: "SOFT WASH.|FRESH START.", preview: "house"
   },
   gutters: {
     heading: "Clear gutters.<br>Less to worry about.",
     description: "Leaves and buildup out before the next downpour. Tell us the size of the place and where it is.",
     proof: "Gutter cleaning & flush",
-    cta: "Ask about gutter cleaning", visual: "CLEAR FLOW.\\nRAIN READY.", preview: "gutters"
+    cta: "Ask about gutter cleaning", visual: "CLEAR FLOW.|RAIN READY.", preview: "gutters"
   }
 };
 
@@ -44,6 +44,11 @@ document.querySelectorAll(".service-option").forEach((button) => {
       demoDescription.textContent = content.description;
       demoProof.textContent = content.proof;
       demoCta.firstChild.textContent = content.cta + " ";
+      const projectWindow = document.querySelector(".project-window");
+      projectWindow?.setAttribute("data-preview", content.preview);
+      const imageIndex = document.querySelector(".image-index");
+      if (imageIndex) imageIndex.innerHTML = content.visual.split("|").join("<br>");
+      document.querySelector(".image-side-label")?.replaceChildren(document.createTextNode("INTERACTION STUDY / " + content.preview.toUpperCase() + " / NOT BEFORE & AFTER"));
       demoCopy.classList.remove("is-changing");
     }, 150);
   });
