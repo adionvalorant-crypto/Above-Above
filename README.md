@@ -1,14 +1,20 @@
 # Above/Above
 
-A one-page website for Above/Above, a web studio focused on cleaning, pressure-washing, and other local service businesses.
+A studio website for Above/Above, focused on websites for cleaning, pressure-washing and other local service businesses.
 
-## The idea
+## What the site demonstrates
 
-The page demonstrates that we understand how customers choose a local service provider: they need to recognize the service, see the service area, find trust signals, and request a quote without hunting around.
+- A distinct visual identity and responsive editorial layout.
+- A 3D hero sculpture rendered with Three.js, with a CSS fallback if WebGL or the CDN is unavailable.
+- A sample exterior-cleaning website that switches its copy and service list between pressure washing and cleaning.
+- Practical thinking about service areas, trust signals, quote paths and mobile use.
+- Scroll reveals, subtle motion, a compact mobile menu and reduced-motion support.
+
+The Brightside example is marked as a design concept. Its business name and setting are illustrative, not a client, endorsement or measured result.
 
 ## Run it
 
-Open `index.html` in a browser. The page is built with plain HTML and CSS and has no build step.
+Serve the repository root with any static web server and open `index.html`. The Three.js module loads from jsDelivr, so the 3D canvas needs an internet connection; the page has a CSS artwork fallback. No build step is required.
 
 ## Publish with GitHub Pages
 
@@ -16,7 +22,13 @@ In the repository settings, open **Pages**, choose **Deploy from a branch**, sel
 
 ## Before sharing with prospects
 
-- Replace the sample business name, service area, and illustrative claims if you adapt the mockup into a real client example.
-- Add the correct Above/Above contact email to the email link in the final call to action.
+- Set the email recipient in the `mailto:` link on the contact button.
+- Replace the illustrative business name and service area if turning the concept into a real client project.
+- Add real project photos and client results when available.
 - Connect a lead form if you want visitors to submit details directly on the site.
-- Add actual project photos and client results when available. The current visual is an illustrative concept, not a client case study.
+
+## Technical references
+
+- [Three.js installation and CDN guidance](https://threejs.org/manual/pages/installation.html)
+- [Three.js WebGLRenderer documentation](https://threejs.org/docs/pages/WebGLRenderer)
+- [MDN: supporting reduced motion preferences](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using_for_accessibility)
