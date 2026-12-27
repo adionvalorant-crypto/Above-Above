@@ -273,3 +273,20 @@ button{font:inherit}
 .wash-stage.is-hovered>.wash-after,.wash-stage:hover>.wash-after{opacity:1;clip-path:circle(var(--brush-radius) at var(--spot-x) var(--spot-y))}
 .wash-stage:hover .wash-brush{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .wash-stage.is-pressed .wash-brush{transform:translate(-50%,-50%) scale(.88);background:#b7dcd433}
+
+/* Make the wash pass feel physical: water edge, orbiting spray, and a wet wake. */
+.wash-stage{--brush-radius:220px}
+.wash-stage>.wash-after{filter:saturate(1.2) contrast(1.04) drop-shadow(0 0 14px #b8fff0b8);transition:clip-path .12s cubic-bezier(.2,.75,.25,1),opacity .12s}
+.wash-brush{width:124px;height:124px;border:2px solid #effffb;box-shadow:0 0 0 9px #bafff51c,0 0 28px #bafff5a1,inset 0 0 18px #bafff544;backdrop-filter:blur(1px)}
+.wash-brush:before{inset:10px;border-width:2px;border-style:dashed;animation:brushOrbit 5s linear infinite}
+.wash-brush:after{inset:-13px;border-width:2px;animation:brushPulse 1.4s ease-out infinite}
+.wash-brush i{inset:59px 16px auto;height:2px;box-shadow:0 0 9px #fff}
+.wash-brush b{font-size:12px;letter-spacing:.12em}
+@keyframes brushOrbit{to{transform:rotate(360deg)}}
+@keyframes brushPulse{0%{transform:scale(.86);opacity:.9}100%{transform:scale(1.22);opacity:0}}
+.wash-drop{width:var(--drop-size,7px);height:var(--drop-size,7px);border-radius:50% 50% 50% 5%;box-shadow:0 0 12px #d5fff4;animation:mist .72s cubic-bezier(.1,.75,.3,1) forwards}
+.wash-wake{position:absolute;z-index:5;left:var(--wake-x);top:var(--wake-y);width:var(--wake-size);height:var(--wake-size);border:1px solid #e1fff8;border-radius:50%;box-shadow:0 0 12px #d1fff2a8;pointer-events:none;transform:translate(-50%,-50%) scale(.2);animation:wakeOut .55s ease-out forwards}
+@keyframes wakeOut{to{opacity:0;transform:translate(-50%,-50%) scale(1.7)}}
+.wash-stage.is-pressed>.wash-after{filter:saturate(1.28) brightness(1.04) contrast(1.05) drop-shadow(0 0 20px #c8fff4)}
+@media(max-width:720px){.wash-stage{--brush-radius:136px}.wash-brush{width:94px;height:94px}.wash-brush i{inset:44px 13px auto}.wash-brush b{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.wash-brush:before,.wash-brush:after{animation:none}.wash-wake{display:none}}
