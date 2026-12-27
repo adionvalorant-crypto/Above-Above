@@ -55,7 +55,7 @@ if (washStage) {
   let washX = 52;
   let washY = 54;
   let dragging = false;
-  let lastSpray = 0;
+  let lastSpray = 0;\n  let lastWake = 0;
 
   const moveWash = (x, y, makeSpray = false) => {
     const bounds = washStage.getBoundingClientRect();
