@@ -290,3 +290,37 @@ button{font:inherit}
 .wash-stage.is-pressed>.wash-after{filter:saturate(1.28) brightness(1.04) contrast(1.05) drop-shadow(0 0 20px #c8fff4)}
 @media(max-width:720px){.wash-stage{--brush-radius:136px}.wash-brush{width:94px;height:94px}.wash-brush i{inset:44px 13px auto}.wash-brush b{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.wash-brush:before,.wash-brush:after{animation:none}.wash-wake{display:none}}
+
+.site-check{margin:78px auto 0;max-width:1420px;display:grid;grid-template-columns:.8fr 1.2fr;background:var(--forest);color:#f8f7ef;overflow:hidden;position:relative}
+.site-check:before{content:"";position:absolute;width:420px;height:420px;border:1px solid #b7dcd44a;border-radius:50%;left:-240px;bottom:-290px;box-shadow:0 0 0 38px #b7dcd414,0 0 0 78px #b7dcd40c;pointer-events:none}
+.site-check-copy{padding:48px 46px;position:relative;z-index:1}
+.check-kicker,.check-board-top{font-size:11px;font-weight:700;letter-spacing:.11em;color:#b7dcd4}
+.site-check-copy h3{font:600 clamp(37px,4vw,54px)/.96 var(--strong);letter-spacing:-.075em;margin:24px 0 17px}
+.site-check-copy p{font-size:16px;color:#d1ddd5;max-width:360px;margin:0 0 25px}
+.check-submit{border:0;background:#c8ece2;color:#183c37;font-weight:800;font-size:14px;padding:15px 17px;cursor:pointer;display:inline-flex;gap:24px;align-items:center;transition:transform .25s,background .25s}
+.check-submit:hover{transform:translateY(-3px) rotate(-1deg);background:#e4fff7}
+.check-submit span{font-size:19px}
+.check-board{padding:32px 38px 22px;background:#214a43;position:relative;z-index:1}
+.check-board-top{display:flex;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid #ffffff2a}
+.check-row{min-height:57px;display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;border-bottom:1px solid #ffffff21}
+.check-row-no{font:italic 16px var(--display);color:#b7dcd4}
+.check-row-label{font-size:14px;font-weight:600}
+.check-answers{display:flex;gap:5px}
+.check-answers button{background:transparent;border:1px solid #ffffff4c;color:#e8f1eb;padding:7px 8px;font:700 10px var(--sans);letter-spacing:.04em;cursor:pointer;transition:.2s}
+.check-answers button:hover{border-color:#b7dcd4}
+.check-answers button[aria-pressed="true"][data-answer="yes"]{background:#b7dcd4;color:#183c37;border-color:#b7dcd4}
+.check-answers button[aria-pressed="true"][data-answer="no"]{background:#d76d52;color:#fff;border-color:#d76d52}
+.check-result{min-height:93px;display:flex;align-items:center;gap:18px;padding-top:14px}
+.result-score{width:56px;height:56px;flex:none;display:grid;place-content:center;text-align:center;border:1px solid #b7dcd4;border-radius:50%;font:600 22px var(--strong);line-height:1;color:#d5f5eb;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .35s}
+.result-score.bump{transform:rotate(14deg) scale(1.16);background:#ffffff16}
+.result-score small{font:700 9px var(--sans);opacity:.8}
+.check-result p{font-size:13px;line-height:1.45;color:#e1e9e3;margin:0;max-width:390px}
+.site-check .check-submit.is-nudge{animation:nudge .45s ease}
+@keyframes nudge{25%{transform:translateX(-5px)}65%{transform:translateX(5px)}}
+.thinking-card{position:relative;--card-x:50%;--card-y:50%;overflow:hidden;transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .25s}
+.thinking-card:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(220px circle at var(--card-x) var(--card-y),#83c8b522,transparent 72%);transition:opacity .25s}
+.thinking-card.is-tracking:after{opacity:1}
+.thinking-card.is-tracking{transform:perspective(800px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg));border-color:#709487}
+@media(max-width:900px){.site-check{grid-template-columns:1fr}.site-check-copy{padding:33px 28px 22px}.check-board{padding:24px 25px 17px}}
+@media(max-width:560px){.site-check{margin-top:48px}.site-check-copy{padding:28px 20px 22px}.site-check-copy h3{font-size:39px}.site-check-copy p{font-size:15px}.check-board{padding:18px 14px 15px}.check-row{grid-template-columns:22px 1fr;gap:8px;padding:9px 0}.check-row-label{font-size:13px}.check-answers{grid-column:2;grid-row:2;padding-bottom:3px}.check-answers button{padding:8px 11px}.check-result{min-height:82px}.thinking-card.is-tracking{transform:none}}
+@media(prefers-reduced-motion:reduce){.thinking-card.is-tracking{transform:none}.result-score,.check-submit{transition:none}}
