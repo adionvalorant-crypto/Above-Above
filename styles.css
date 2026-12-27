@@ -742,3 +742,6 @@ body.is-transitioning .route-transition{pointer-events:auto}
 .project-window[data-preview="gutters"] .wash-brush{border-radius:12px;width:104px;height:104px}
 .demo-copy.is-changing{filter:blur(4px);transform:translateY(8px) scale(.985)}
 .demo-copy{transition:opacity .22s,filter .22s,transform .22s}
+
+@media(max-width:720px){.treatment-ticker{transform:none}.photo-note{display:none}}
+html{overflow-x:clip}
