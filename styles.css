@@ -745,3 +745,10 @@ body.is-transitioning .route-transition{pointer-events:auto}
 
 @media(max-width:720px){.treatment-ticker{transform:none}.photo-note{display:none}}
 html{overflow-x:clip}
+
+.treatment-ticker{transform:none;margin:18px 0;width:100%}
+.hero-lower{display:block}
+.hero-intro{max-width:490px;margin-bottom:22px}
+.hero-links{display:flex;flex-wrap:wrap;align-items:center}
+.button{white-space:nowrap}
+@media(max-width:600px){.treatment-ticker{margin:4px 0}}
