@@ -348,3 +348,12 @@ button{font:inherit}
 .thinking-card h3{font-size:21px}
 .thinking-card p{font-size:16px;line-height:1.55}
 @media(max-width:720px){.thinking-card p{font-size:15px}.thinking-card h3{font-size:19px}}
+
+/* The self-check stays compact, with comfortable tap targets. */
+.site-check{grid-template-columns:.92fr 1.08fr}
+.check-board{display:flex;flex-direction:column;justify-content:center}
+.check-row{min-height:66px}
+.check-answers button{min-height:42px;min-width:48px}
+.site-check-copy h3{font-size:clamp(36px,3.7vw,48px)}
+@media(max-width:900px){.site-check{grid-template-columns:1fr}.check-board{display:block}}
+@media(max-width:560px){.check-row{min-height:unset}.check-answers button{min-height:44px;min-width:58px}.site-check-copy h3{font-size:39px}}
