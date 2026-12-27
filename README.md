@@ -1,34 +1,29 @@
 # Above/Above
 
-A studio website for Above/Above, focused on websites for cleaning, pressure-washing and other local service businesses.
+A web studio site for Above/Above, focused on cleaning, pressure-washing, and other local service businesses.
 
-## What the site demonstrates
+## The design
 
-- A distinct visual identity and responsive editorial layout.
-- A 3D hero sculpture rendered with Three.js, with a CSS fallback if WebGL or the CDN is unavailable.
-- A sample exterior-cleaning website that switches its copy and service list between pressure washing and cleaning.
-- Practical thinking about service areas, trust signals, quote paths and mobile use.
-- Scroll reveals, subtle motion, a compact mobile menu and reduced-motion support.
+The site leads with custom service photography and large editorial type. Its featured exterior-cleaning concept makes the service-to-quote path visible and interactive: selecting a service changes the headline, customer-facing description, proof point, and next-step label.
 
-The Brightside example is marked as a design concept. Its business name and setting are illustrative, not a client, endorsement or measured result.
+The concept business and generated photography are illustrative. They are not a real client project, endorsement, testimonial, or measured business result.
 
-## Run it
+## Build
 
-Serve the repository root with any static web server and open `index.html`. The Three.js module loads from jsDelivr, so the 3D canvas needs an internet connection; the page has a CSS artwork fallback. No build step is required.
+Static HTML, CSS, and JavaScript with no build step or 3D runtime. The main photograph is in `assets/pressure-washing-concept.png`. Google Fonts are used for display and body type, with system font fallbacks.
 
-## Publish with GitHub Pages
-
-In the repository settings, open **Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save. GitHub will show the published address in the Pages section.
+To run locally, serve the repository root with any static web server and open `index.html`.
 
 ## Before sharing with prospects
 
-- Set the email recipient in the `mailto:` link on the contact button.
-- Replace the illustrative business name and service area if turning the concept into a real client project.
-- Add real project photos and client results when available.
-- Connect a lead form if you want visitors to submit details directly on the site.
+- Set the recipient in the contact button's `mailto:` link.
+- Keep the concept label visible until there is real commissioned work to show.
+- Replace the sample company details with an actual client brief for a future case study.
 
-## Technical references
+## Research notes
 
-- [Three.js installation and CDN guidance](https://threejs.org/manual/pages/installation.html)
-- [Three.js WebGLRenderer documentation](https://threejs.org/docs/pages/WebGLRenderer)
-- [MDN: supporting reduced motion preferences](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using_for_accessibility)
+- [Qream’s SoScale case study](https://theqream.com/case-study/soscale) uses a clear grid, generous spacing, and visual movement tied to the brand idea. That informed the simpler editorial layout and the decision to keep motion attached to a service-selection interaction.
+- [Jobber’s pressure-washing website examples](https://www.getjobber.com/academy/pressure-washing/pressure-washing-websites/) highlight clear quote actions, visible coverage areas, and project photography. Those are reflected in the sample site structure.
+- [Sabella Media’s free website review](https://sabellamedia.com/pressure-washing-websites/) frames the review around service and city pages, proof, and quote friction. Those became the homepage’s four customer questions.
+- [W3C WCAG 2.2 guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum) sets a 4.5:1 contrast minimum for normal text. The redesign uses larger body copy and clearer contrast throughout.
+- [N4 Studio’s Arqui9 case study](https://www.n4.studio/au/feed/arqui9-wins-awwwards-site-of-the-day) describes balancing rich visuals with site performance. Here, the service photograph carries the visual story without an unnecessary real-time 3D scene.
