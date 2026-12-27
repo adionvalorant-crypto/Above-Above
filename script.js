@@ -245,7 +245,7 @@ checkButton?.addEventListener("click", () => {
   }
   const yes = answered.filter((row) => row.dataset.answer === "yes").length;
   const missing = checkRows.filter((row) => row.dataset.answer === "no").map((row) => row.querySelector(".check-row-label").textContent.toLowerCase());
-  checkScore.innerHTML = yes + "<small>/ 4</small>";
+  checkScore.innerHTML = yes + "<small>/ 4</small>";\n  checkScore.style.setProperty("--score-progress", (yes / 4 * 360) + "deg");
   checkScore.classList.remove("bump");
   void checkScore.offsetWidth;
   checkScore.classList.add("bump");
