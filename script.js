@@ -293,3 +293,41 @@ if (!prefersReducedMotion) {
     });
   });
 }
+
+/* Shared route motion keeps real URLs and gives every page change a full-screen transition. */
+document.querySelectorAll('a[href$=".html"]').forEach((link)=>{
+  link.addEventListener("click",(event)=>{
+    const url=new URL(link.href,location.href);
+    if(url.origin!==location.origin||url.pathname===location.pathname||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==="_blank"||prefersReducedMotion)return;
+    event.preventDefault();
+    const layer=document.querySelector(".route-transition");
+    layer?.style.setProperty("--route-x",(event.clientX||innerWidth/2)+"px");
+    layer?.style.setProperty("--route-y",(event.clientY||innerHeight/2)+"px");
+    document.body.classList.add("is-transitioning");
+    setTimeout(()=>{location.href=url.href},620);
+  });
+});
+/* Service tabs update a focused detail panel and support arrow-key travel. */
+document.querySelectorAll("[data-service-tab]").forEach((tab)=>{
+  tab.addEventListener("click",()=>{
+    const group=tab.closest("[data-service-explorer]");
+    group.querySelectorAll("[data-service-tab]").forEach((item)=>{const active=item===tab;item.setAttribute("aria-selected",String(active));item.tabIndex=active?0:-1});
+    group.querySelectorAll("[data-service-panel]").forEach((panel)=>{const active=panel.id===tab.getAttribute("aria-controls");panel.classList.toggle("is-active",active);panel.hidden=!active});
+  });
+  tab.addEventListener("keydown",(event)=>{
+    if(!["ArrowRight","ArrowLeft"].includes(event.key))return;
+    event.preventDefault();const tabs=[...tab.closest("[data-service-explorer]").querySelectorAll("[data-service-tab]")];
+    const i=tabs.indexOf(tab);const next=tabs[(i+(event.key==="ArrowRight"?1:tabs.length-1))%tabs.length];next.focus();next.click();
+  });
+});
+/* The contact form builds an email draft from the visitor's own project details. */
+document.querySelector("[data-contact-form]")?.addEventListener("submit",(event)=>{
+  event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;
+  const d=new FormData(form);
+  const lines=["Hi Above/Above,","","Name: "+d.get("name"),"Business: "+d.get("business"),"Website: "+(d.get("website")||"No current site"),"Service area: "+d.get("area"),"What I want help with: "+d.get("need"),"",d.get("message")||""];
+  const subject=encodeURIComponent("Website enquiry from "+d.get("name"));const body=encodeURIComponent(lines.join("\n"));
+  location.href="mailto:adionvalorant@gmail.com?subject="+subject+"&body="+body;
+});
+const requestedService=new URLSearchParams(location.search).get("need");
+const needSelect=document.querySelector('[name="need"]');
+if(requestedService&&needSelect&&[...needSelect.options].some((option)=>option.value===requestedService))needSelect.value=requestedService;
