@@ -324,3 +324,17 @@ button{font:inherit}
 @media(max-width:900px){.site-check{grid-template-columns:1fr}.site-check-copy{padding:33px 28px 22px}.check-board{padding:24px 25px 17px}}
 @media(max-width:560px){.site-check{margin-top:48px}.site-check-copy{padding:28px 20px 22px}.site-check-copy h3{font-size:39px}.site-check-copy p{font-size:15px}.check-board{padding:18px 14px 15px}.check-row{grid-template-columns:22px 1fr;gap:8px;padding:9px 0}.check-row-label{font-size:13px}.check-answers{grid-column:2;grid-row:2;padding-bottom:3px}.check-answers button{padding:8px 11px}.check-result{min-height:82px}.thinking-card.is-tracking{transform:none}}
 @media(prefers-reduced-motion:reduce){.thinking-card.is-tracking{transform:none}.result-score,.check-submit{transition:none}}
+
+/* Keep the interactive test readable and make the score fill move with each answer. */
+.check-row-label{font-size:15px}
+.check-answers button{font-size:11px}
+.result-score{background:conic-gradient(#aee7d9 var(--score-progress,0deg),#ffffff13 var(--score-progress,0deg))}
+.check-row[data-answer="yes"] .check-row-no{color:#c4f4e6}
+.check-row[data-answer="no"] .check-row-no{color:#ffb49d}
+.check-row[data-answer="no"] .check-row-label{color:#fff0eb}
+.site-check{transform-origin:50% 20%}
+.site-check.reveal{transition:opacity .8s cubic-bezier(.2,.75,.2,1),transform .8s cubic-bezier(.2,.75,.2,1)}
+.site-check.is-visible{animation:checkArrive .85s cubic-bezier(.2,.75,.2,1) both}
+@keyframes checkArrive{0%{opacity:0;transform:translateY(44px) rotateX(5deg) scale(.985)}100%{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
+@media(max-width:560px){.check-row-label{font-size:14px}.check-answers button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.site-check.is-visible{animation:none}}
