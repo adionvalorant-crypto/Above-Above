@@ -141,12 +141,16 @@ if (hero && heroPhoto && !prefersReducedMotion) {
     const y = (event.clientY - bounds.top) / bounds.height - .5;
     hero.style.setProperty("--glow-x", ((x + .5) * 100) + "%");
     hero.style.setProperty("--glow-y", ((y + .5) * 100) + "%");
+    hero.style.setProperty("--copy-x", (-x * 7) + "px");
+    hero.style.setProperty("--copy-y", (-y * 5) + "px");
     heroPhoto.style.setProperty("--photo-x", (-x * 13) + "px");
     heroPhoto.style.setProperty("--photo-y", (-y * 10) + "px");
     hero.classList.add("has-pointer");
   };
   hero.addEventListener("pointermove", updateHeroDepth, { passive: true });
   hero.addEventListener("pointerleave", () => {
+    hero.style.setProperty("--copy-x", "0px");
+    hero.style.setProperty("--copy-y", "0px");
     hero.style.setProperty("--photo-x", "0px");
     hero.style.setProperty("--photo-y", "0px");
     hero.classList.remove("has-pointer");
