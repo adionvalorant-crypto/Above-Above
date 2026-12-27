@@ -1,16 +1,19 @@
 # Above/Above
 
-A web studio site for Above/Above, focused on cleaning, pressure-washing, and other local service businesses.
+A web studio site for cleaning, pressure-washing and other local service businesses.
 
-## The design
+## Interaction and visual direction
 
-The site leads with custom service photography and large editorial type. Its featured exterior-cleaning concept makes the service-to-quote path visible and interactive: selecting a service changes the headline, customer-facing description, proof point, and next-step label.
+- A real pressure-washing photo, credited to [ProWash on Unsplash](https://unsplash.com/ko/@prowash88).
+- A pointer-following color reveal over the sample service photo. It works with mouse movement, touch dragging, and arrow keys; the photo is explicitly labeled as a motion demo, not before-and-after proof.
+- A small pointer-responsive shift on the hero photo and headline, magnetic CTAs on desktop, and a reading-progress line.
+- A service selector that changes the sample homepage headline, job details, proof point and quote prompt.
 
-The concept business and generated photography are illustrative. They are not a real client project, endorsement, testimonial, or measured business result.
+The sample business is fictional and labeled as a concept. It is not a client project, endorsement, testimonial, or measured result.
 
 ## Build
 
-Static HTML, CSS, and JavaScript with no build step or 3D runtime. The main photograph is in `assets/pressure-washing-concept.png`. Google Fonts are used for display and body type, with system font fallbacks.
+Static HTML, CSS and JavaScript. There is no 3D runtime or build step. Google Fonts are used with system font fallbacks.
 
 To run locally, serve the repository root with any static web server and open `index.html`.
 
@@ -18,12 +21,11 @@ To run locally, serve the repository root with any static web server and open `i
 
 - Set the recipient in the contact button's `mailto:` link.
 - Keep the concept label visible until there is real commissioned work to show.
-- Replace the sample company details with an actual client brief for a future case study.
 
 ## Research notes
 
-- [Qream’s SoScale case study](https://theqream.com/case-study/soscale) uses a clear grid, generous spacing, and visual movement tied to the brand idea. That informed the simpler editorial layout and the decision to keep motion attached to a service-selection interaction.
-- [Jobber’s pressure-washing website examples](https://www.getjobber.com/academy/pressure-washing/pressure-washing-websites/) highlight clear quote actions, visible coverage areas, and project photography. Those are reflected in the sample site structure.
-- [Sabella Media’s free website review](https://sabellamedia.com/pressure-washing-websites/) frames the review around service and city pages, proof, and quote friction. Those became the homepage’s four customer questions.
-- [W3C WCAG 2.2 guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum) sets a 4.5:1 contrast minimum for normal text. The redesign uses larger body copy and clearer contrast throughout.
-- [N4 Studio’s Arqui9 case study](https://www.n4.studio/au/feed/arqui9-wins-awwwards-site-of-the-day) describes balancing rich visuals with site performance. Here, the service photograph carries the visual story without an unnecessary real-time 3D scene.
+- [Qream’s SoScale case study](https://theqream.com/case-study/soscale) uses large type, generous spacing, and motion tied to the brand idea.
+- [Jobber’s pressure-washing website examples](https://www.getjobber.com/academy/pressure-washing/pressure-washing-websites/) highlight quote actions, service areas, process details, and job photography.
+- [Sabella Media’s website review](https://sabellamedia.com/pressure-washing-websites/) frames the audit around service and location pages, proof, and quote friction.
+- [W3C WCAG 2.2 contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum) sets the 4.5:1 minimum contrast ratio for normal text.
+- [N4 Studio’s Arqui9 case study](https://www.n4.studio/au/feed/arqui9-wins-awwwwards-site-of-the-day) describes balancing rich visuals with performance.
