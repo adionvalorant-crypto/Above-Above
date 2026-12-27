@@ -304,7 +304,7 @@ document.querySelectorAll("a[href]").forEach((link)=>{
     layer?.style.setProperty("--route-x",(event.clientX||innerWidth/2)+"px");
     layer?.style.setProperty("--route-y",(event.clientY||innerHeight/2)+"px");
     document.body.classList.add("is-transitioning");
-    setTimeout(()=>{location.href=url.href},620);
+    setTimeout(()=>{location.href=url.href},760);
   });
 });
 /* Service tabs update a focused detail panel and support arrow-key travel. */
@@ -333,3 +333,25 @@ const needSelect=document.querySelector('[name="need"]');
 if(requestedService&&needSelect&&[...needSelect.options].some((option)=>option.value===requestedService))needSelect.value=requestedService;
 
 requestAnimationFrame(()=>document.body.classList.add("page-ready"));
+
+// Pointer-responsive art and quiet section reveals.
+const finePointer=matchMedia("(hover:hover) and (pointer:fine)").matches;
+if(finePointer){
+  document.querySelectorAll(".page-hero-art,.sample-image-stage").forEach((art)=>{
+    art.addEventListener("pointermove",(event)=>{
+      const box=art.getBoundingClientRect(), x=(event.clientX-box.left)/box.width-.5, y=(event.clientY-box.top)/box.height-.5;
+      art.style.setProperty("--px",(event.clientX-box.left)+"px");
+      art.style.setProperty("--py",(event.clientY-box.top)+"px");
+      art.style.setProperty("--rx",(-y*5)+"deg");
+      art.style.setProperty("--ry",(x*6)+"deg");
+    });
+    art.addEventListener("pointerleave",()=>{art.style.setProperty("--rx","0deg");art.style.setProperty("--ry","0deg")});
+  });
+}
+if(!prefersReducedMotion&&"IntersectionObserver" in window){
+ const revealTargets=document.querySelectorAll(".feature-card,.studio-principle,.studio-step,.work-case,.case-breakdown>div,.sample-service-card,.sample-proof,.sample-quote-card");
+ const revealObserver=new IntersectionObserver((entries)=>{
+  entries.forEach((entry)=>{if(entry.isIntersecting){entry.target.classList.add("is-revealed");revealObserver.unobserve(entry.target)}});
+ },{threshold:.14,rootMargin:"0px 0px -36px 0px"});
+ revealTargets.forEach((el,i)=>{el.classList.add("will-reveal");el.style.setProperty("--reveal-delay",Math.min(i%4,3)*75+"ms");revealObserver.observe(el)});
+}
