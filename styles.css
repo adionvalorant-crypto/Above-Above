@@ -268,3 +268,8 @@ button{font:inherit}
  .hero-content,.hero-photo>img,[data-magnetic],.wash-brush,.wash-stage>.wash-after{transition:none}
  .wash-drop{display:none}
 }
+/* A clip-path fallback makes the wash reveal work across browsers. */
+.wash-stage>.wash-after{mask-image:none;-webkit-mask-image:none;clip-path:circle(0px at var(--spot-x) var(--spot-y));transition:clip-path .16s cubic-bezier(.2,.75,.25,1),opacity .16s;filter:saturate(1.12) contrast(1.02) drop-shadow(0 0 8px #d7fff677)}
+.wash-stage.is-hovered>.wash-after,.wash-stage:hover>.wash-after{opacity:1;clip-path:circle(var(--brush-radius) at var(--spot-x) var(--spot-y))}
+.wash-stage:hover .wash-brush{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.wash-stage.is-pressed .wash-brush{transform:translate(-50%,-50%) scale(.88);background:#b7dcd433}
