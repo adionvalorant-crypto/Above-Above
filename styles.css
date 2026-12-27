@@ -176,8 +176,9 @@ button{font:inherit}
 .footer{min-height:80px;padding:0 6.1vw;display:flex;align-items:center;justify-content:space-between;gap:22px;background:var(--forest-deep);color:#c7d7cd}
 .footer .brand{color:#f4f1e9;font-size:17px}
 .footer>span{font-size:11px;font-weight:600;letter-spacing:.055em;color:#b3c5ba}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .7s cubic-bezier(.2,.65,.2,1)}
-.reveal.is-visible{opacity:1;transform:none}
+.reveal{opacity:1;transform:none}
+.reveal.is-visible{animation:sectionEnter .62s cubic-bezier(.2,.65,.2,1) both}
+@keyframes sectionEnter{from{opacity:.35;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 .demo-copy.is-changing{opacity:.25;transform:translateY(5px);transition:opacity .15s,transform .15s}
 @keyframes turn{to{transform:rotate(360deg)}}
 @keyframes photoIn{from{transform:scale(1.04);opacity:.8}to{transform:scale(1);opacity:1}}
